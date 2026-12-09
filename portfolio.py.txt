@@ -1,0 +1,129 @@
+
+import csv
+import os
+
+# Sample current stock prices
+sample_prices = {
+    "AAPL": 190,
+    "MSFT": 420,
+    "GOOGL": 160,
+    "AMZN": 180,
+    "TSLA": 175
+}
+
+# Create portfolio dictionary
+portfolio = {}
+
+# Create sample stock price CSV file
+with open("stock_prices.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Ticker", "Current_Price"])
+
+    for ticker, price in sample_prices.items():
+        writer.writerow([ticker, price])
+
+# Read current stock prices from CSV
+current_prices = {}
+
+with open("stock_prices.csv", "r") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        current_prices[row["Ticker"]] = float(row["Current_Price"])
+
+print("===== INVESTMENT PORTFOLIO TRACKER =====")
+
+# Get number of stocks
+n = int(input("Enter number of stocks: "))
+
+# Get investment details
+for i in range(n):
+
+    print("\nStock", i + 1)
+
+    ticker = input("Enter stock ticker: ").upper()
+
+    if ticker not in current_prices:
+        print("Stock not available in sample price list!")
+        continue
+
+    if ticker in portfolio:
+        print("Ticker already entered!")
+        continue
+
+    buy_price = float(input("Enter buy price: "))
+    quantity = int(input("Enter quantity: "))
+
+    if buy_price <= 0 or quantity <= 0:
+        print("Invalid price or quantity!")
+        continue
+
+    portfolio[ticker] = {
+        "buy_price": buy_price,
+        "quantity": quantity
+    }
+
+# Calculate portfolio values
+total_investment = 0
+total_market_value = 0
+
+# Save portfolio summary to CSV
+with open("portfolio_summary.csv", "w", newline="") as file:
+
+    writer = csv.writer(file)
+
+    writer.writerow([
+        "Ticker", "Buy Price", "Quantity",
+        "Current Price", "Investment",
+        "Market Value", "Profit/Loss", "Percentage"
+    ])
+
+    print("\n===== PORTFOLIO SUMMARY =====")
+
+    for ticker, details in portfolio.items():
+
+        buy = details["buy_price"]
+        qty = details["quantity"]
+        current = current_prices[ticker]
+
+        investment = buy * qty
+        market_value = current * qty
+
+        profit_loss = market_value - investment
+        percentage = (profit_loss / investment) * 100
+
+        total_investment += investment
+        total_market_value += market_value
+
+        print("\nStock:", ticker)
+        print("Investment:", investment)
+        print("Market Value:", market_value)
+        print("Profit/Loss:", profit_loss)
+        print("Percentage:", round(percentage, 2), "%")
+
+        writer.writerow([
+            ticker, buy, qty, current,
+            investment, market_value,
+            profit_loss, round(percentage, 2)
+        ])
+
+    total_profit = total_market_value - total_investment
+
+    if total_investment > 0:
+        total_percentage = (total_profit / total_investment) * 100
+    else:
+        total_percentage = 0
+
+    print("\n===== TOTAL PORTFOLIO =====")
+    print("Total Investment:", total_investment)
+    print("Total Market Value:", total_market_value)
+    print("Total Profit/Loss:", total_profit)
+    print("Total Percentage:", round(total_percentage, 2), "%")
+
+    writer.writerow([
+        "TOTAL", "", "", "",
+        total_investment, total_market_value,
+        total_profit, round(total_percentage, 2)
+    ])
+
+print("\nPortfolio saved to portfolio_summary.csv")
