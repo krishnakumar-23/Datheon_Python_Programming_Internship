@@ -1,86 +1,155 @@
-# 🎮 Hangman Game – Python Project
+# 🐍 Datheon Python Programming Internship
 
-## 📌 Project Overview
+## 📌 About the Internship
 
-Hangman is a terminal-based word guessing game developed using Python.
+This repository contains Python programming projects developed as part of the **Datheon Python Programming Internship**.
 
-The player must guess a randomly selected hidden word letter by letter within a maximum of 6 incorrect attempts.
+The main objective is to gain practical programming experience, improve problem-solving skills, and develop real-world applications using Python.
 
-## 🎯 Objectives
+---
 
-- Understand Python programming fundamentals.
-- Learn random word selection.
-- Practice loops and conditional statements.
-- Use sets to track guessed letters.
-- Develop a simple interactive game.
+## 🎯 Internship Objectives
+
+- Learn Python programming fundamentals.
+- Develop practical Python applications.
+- Understand data structures and file handling.
+- Improve logical thinking and problem-solving skills.
+- Gain experience in project development.
+
+---
 
 ## 🛠️ Technologies Used
 
 - Python 3
+- CSV Module
 - Random Module
-- Set Data Structure
-- While Loop
-- Conditional Statements
+- Dictionary and Set
+- Loops and Conditional Statements
+- File Handling
+- GitHub
 
-## ✨ Features
+---
 
-1. Random word selection.
-2. Hidden word display using underscores.
-3. Maximum 6 incorrect attempts.
-4. ASCII Hangman gallows graphics.
-5. Tracks previously guessed letters.
-6. Prevents duplicate guesses.
-7. Displays winning and losing messages.
-8. Validates user input.
+# 💻 Completed Projects
 
-## ▶️ How to Run
+## 1️⃣ Task 1 – Hangman Game
 
-1. Install Python 3.
-2. Open the project folder.
-3. Run the following command:
+### 📖 Description
+
+Hangman is a terminal-based word guessing game developed using Python.
+
+The player must guess a hidden word letter by letter within a maximum of six incorrect attempts.
+
+### ✨ Features
+
+- Random word selection.
+- Hidden word display.
+- Maximum six incorrect attempts.
+- ASCII gallows graphics.
+- Tracks previously guessed letters.
+- Prevents duplicate guesses.
+- Checks winning and losing conditions.
+- Validates user input.
+
+### ▶️ How to Run
 
 ```bash
 python hangman.py
 ```
 
-## 🎮 Sample Output
+### 📂 Project File
 
-```text
-===== WELCOME TO HANGMAN =====
-
-Word: _ _ _ _ _ _
-Attempts left: 6
-
-Guess a letter: P
-Correct guess!
-
-Word: P _ _ _ _ _
-```
-
-## 📂 Project Structure
-
-```text
-Task_01_Hangman/
-│
-├── hangman.py
-├── README.md
-└── screenshots/
-```
-
-## 📚 Learning Outcomes
-
-- Python basics.
-- Random module usage.
-- Set operations.
-- Loop implementation.
-- Input validation.
-- Game development logic.
-
-## 👨‍💻 Internship
-
-**Organization:** Datheon  
-**Domain:** Python Programming
+`Task_01/hangman.py`
 
 ---
 
-⭐ Developed as part of the Datheon Python Programming Internship.
+## 2️⃣ Task 2 – Investment Portfolio Tracker
+
+### 📖 Description
+
+An investment portfolio tracking utility developed using Python.
+
+The program allows users to enter stock ticker symbols, buying prices, and share quantities. It calculates the total investment, current market value, and profit or loss for each stock.
+
+### ✨ Features
+
+- Accepts stock ticker symbols.
+- Records buying prices and quantities.
+- Uses a dictionary to store portfolio details.
+- Reads sample stock prices from a CSV file.
+- Calculates total investment.
+- Calculates current market value.
+- Calculates profit or loss.
+- Calculates profit or loss percentage.
+- Automatically generates a portfolio summary CSV file.
+
+### 📊 Sample Stock Symbols
+
+- AAPL
+- MSFT
+- GOOGL
+- AMZN
+- TSLA
+
+**Note:** The project currently uses illustrative sample stock prices rather than live market data.
+
+### ▶️ How to Run
+
+```bash
+python portfolio.py
+```
+
+
+### 📂 Project Files
+
+- `Task_02/portfolio.py`
+---
+
+## 📁 Repository Structure
+
+```text
+Datheon_Python_Programming_Internship/
+│
+├── Task_01_Hangman/
+│   ├── hangman.py
+│
+├── Task_02/
+│   ├── portfolio.py
+└── README.md
+```
+
+---
+
+## 📚 Learning Outcomes
+
+Through these projects, I gained practical knowledge of:
+
+- Python programming fundamentals.
+- Random number and word selection.
+- Dictionary and set operations.
+- Loops and conditional statements.
+- User input validation.
+- CSV file handling.
+- Financial calculations.
+- Project organization and documentation.
+- GitHub repository management.
+
+---
+
+## 👨‍💻 Author
+
+**Python Programming Intern**
+
+## 🏢 Internship Organization
+
+**Datheon**
+
+---
+
+## ⭐ Acknowledgement
+
+I would like to thank Datheon for providing this opportunity to improve my Python programming knowledge through practical project development.
+
+---
+
+**Thank you for visiting my repository!** 🚀
